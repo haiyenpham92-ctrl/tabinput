@@ -705,6 +705,10 @@
                     <button type="button" onclick="addClosedDate()" class="btn-secondary text-xs px-4 whitespace-nowrap">Thêm</button>
                 </div>
                 <div id="salesClosedList" class="flex flex-wrap gap-1.5 mt-2"></div>
+                <div class="border-t border-gray-100 mt-4 pt-4 flex items-center justify-between gap-3">
+                    <div class="min-w-0"><p class="text-sm font-bold">Cho phép lên đơn backdate</p><p class="text-[10px] text-gray-400">Bật: chọn được cả ngày nhận trong quá khứ khi lên đơn mới. Tắt: chỉ chọn từ hôm nay trở đi. Dùng chung cho mọi thiết bị.</p></div>
+                    <button type="button" id="salesBackdateBtn" onclick="toggleBackdate()" class="shrink-0 px-4 py-2 rounded-xl text-xs font-bold border active:scale-95"></button>
+                </div>
             </div>
 
             <div class="apple-card p-6">
@@ -2407,7 +2411,7 @@
         // ===== NGÀY MỞ BÁN (cài đặt chung, lưu trong appSettings.salesConfig và đồng bộ qua Sheet "Settings") =====
         window.getSalesConfig = function() {
             const c = appSettings.salesConfig || {};
-            return { days: (Array.isArray(c.days) && c.days.length === 7) ? c.days.map(x => x !== false) : [true, true, true, true, true, true, true], closedDates: Array.isArray(c.closedDates) ? c.closedDates.slice() : [], _updatedAt: Number(c._updatedAt) || 0 };
+            return { days: (Array.isArray(c.days) && c.days.length === 7) ? c.days.map(x => x !== false) : [true, true, true, true, true, true, true], closedDates: Array.isArray(c.closedDates) ? c.closedDates.slice() : [], allowBackdate: c.allowBackdate === true, _updatedAt: Number(c._updatedAt) || 0 };
         };
         window.isSalesDayOpen = function(d) { const c = getSalesConfig(); return !!c.days[d.getDay()] && !c.closedDates.includes(capYmd(d)); };
         function saveSalesConfig(c) {
@@ -2418,6 +2422,11 @@
             const c = getSalesConfig(); c.days[dow] = !c.days[dow]; saveSalesConfig(c);
             logAction('CÀI ĐẶT', `Ngày mở bán: ${['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'][dow]} ${c.days[dow] ? 'MỞ' : 'TẮT'}`);
             if (!c.days.some(Boolean)) showToast('⚠ Đang tắt tất cả các ngày: sẽ không lên được đơn nào');
+        };
+        window.toggleBackdate = function() {
+            if (!currentUser || currentUser.role !== 'admin') return;
+            const c = getSalesConfig(); c.allowBackdate = !c.allowBackdate; saveSalesConfig(c);
+            logAction('CÀI ĐẶT', `Lên đơn backdate: ${c.allowBackdate ? 'BẬT' : 'TẮT'}`);
         };
         window.addClosedDate = function() {
             if (!currentUser || currentUser.role !== 'admin') return;
@@ -2432,6 +2441,8 @@
         };
         window.renderSalesDaysSettings = function() {
             const row = document.getElementById('salesDaysRow'), lst = document.getElementById('salesClosedList'); if (!row || !lst) return;
+            const bb = document.getElementById('salesBackdateBtn'), cfgB = getSalesConfig();
+            if (bb) { bb.innerText = cfgB.allowBackdate ? 'ĐANG BẬT' : 'ĐANG TẮT'; bb.className = 'shrink-0 px-4 py-2 rounded-xl text-xs font-bold border active:scale-95 ' + (cfgB.allowBackdate ? 'bg-green-500 text-white border-green-500' : 'bg-gray-100 text-gray-400 border-gray-200'); }
             const c = getSalesConfig(); const order = [1, 2, 3, 4, 5, 6, 0], names = { 1: 'T2', 2: 'T3', 3: 'T4', 4: 'T5', 5: 'T6', 6: 'T7', 0: 'CN' };
             row.innerHTML = order.map(dw => `<button type="button" onclick="toggleSalesDay(${dw})" class="py-2 rounded-xl text-xs font-bold border active:scale-95 ${c.days[dw] ? 'bg-green-500 text-white border-green-500' : 'bg-gray-100 text-gray-400 border-gray-200 line-through'}">${names[dw]}<span class="block text-[9px] font-semibold no-underline">${c.days[dw] ? 'Mở' : 'Tắt'}</span></button>`).join('');
             lst.innerHTML = c.closedDates.length ? c.closedDates.map(v => { const [y, m, d] = v.split('-'); return `<span class="inline-flex items-center gap-1 bg-red-50 text-red-600 text-[11px] font-semibold px-2.5 py-1 rounded-full">${d}/${m}/${y}<button type="button" onclick="removeClosedDate('${v}')" class="text-red-400 font-bold px-1">&times;</button></span>`; }).join('') : '<span class="text-[11px] text-gray-400">Chưa có ngày nghỉ đặc biệt</span>';
@@ -2757,7 +2768,7 @@
             let html = '';
             for(let i=0; i<firstDay; i++) html += `<div></div>`;
             for(let d=1; d<=daysInMonth; d++) {
-                const dObj = new Date(y, m, d); const isPast = !editOrderId && dObj < today; /* Khi đang SỬA đơn thì cho chọn cả ngày trong quá khứ */ const isTueThuSat = [2,4,6].includes(dObj.getDay()); const isSel = dObj.toDateString() === selectedDate.toDateString();
+                const dObj = new Date(y, m, d); const isPast = !editOrderId && !getSalesConfig().allowBackdate && dObj < today; /* Khi đang SỬA đơn thì cho chọn cả ngày trong quá khứ */ const isTueThuSat = [2,4,6].includes(dObj.getDay()); const isSel = dObj.toDateString() === selectedDate.toDateString();
                 let classes = "w-9 h-9 flex items-center justify-center rounded-full text-sm font-medium mx-auto cursor-pointer transition-colors";
                 const isClosed = !isSalesDayOpen(dObj) && !(editOrderId && isSel); // ngày không mở bán: không chọn được (trừ ngày hiện tại của đơn đang sửa)
                 if(isPast) classes += " text-gray-300 pointer-events-none"; else if(isClosed) classes += " bg-red-50 text-red-300 line-through pointer-events-none"; else if(isSel) classes += " bg-black text-white"; else if(isTueThuSat) classes += " bg-indigo-50 text-indigo-600"; else classes += " text-gray-700 hover:bg-gray-100";
