@@ -12,9 +12,7 @@
     <link rel="manifest" href="data:application/manifest+json;charset=utf-8,%7B%22name%22%3A%22Qu%E1%BA%A3n%20L%C3%BD%20%C4%90%C6%A1n%22%2C%22short_name%22%3A%22App%20%C4%90%C6%A1n%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23F5F5F7%22%2C%22theme_color%22%3A%22%23F5F5F7%22%7D">
     
     <title>Hệ thống Nhập Đơn Hàng</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <script src="https://html2canvas.hertzen.com/dist/html2canvas.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     
     <style>
@@ -73,6 +71,8 @@
             .print-receipt { page-break-after: always; padding: 20px; }
         }
     </style>
+    <!-- CSS Tailwind dựng sẵn (thay cho bản tính trực tiếp trên điện thoại, nặng và phải tải lại mỗi lần mở app) -->
+    <style id="tw-static">*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:ui-sans-serif,system-ui,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.container{width:100%}@media (min-width:640px){.container{max-width:640px}}@media (min-width:768px){.container{max-width:768px}}@media (min-width:1024px){.container{max-width:1024px}}@media (min-width:1280px){.container{max-width:1280px}}@media (min-width:1536px){.container{max-width:1536px}}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border-width:0}.pointer-events-none{pointer-events:none}.visible{visibility:visible}.collapse{visibility:collapse}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.inset-0{inset:0}.bottom-\[8px\]{bottom:8px}.left-1\/2{left:50%}.right-1{right:.25rem}.right-2{right:.5rem}.right-3{right:.75rem}.top-1\/2{top:50%}.top-10{top:2.5rem}.top-full{top:100%}.z-0{z-index:0}.z-10{z-index:10}.z-20{z-index:20}.z-30{z-index:30}.z-40{z-index:40}.z-50{z-index:50}.z-\[1000\]{z-index:1000}.z-\[1050\]{z-index:1050}.z-\[1100\]{z-index:1100}.z-\[900\]{z-index:900}.z-\[999\]{z-index:999}.col-span-2{grid-column:span 2/span 2}.m-4{margin:1rem}.mx-auto{margin-left:auto;margin-right:auto}.-mt-1{margin-top:-.25rem}.mb-1{margin-bottom:.25rem}.mb-2{margin-bottom:.5rem}.mb-3{margin-bottom:.75rem}.mb-4{margin-bottom:1rem}.mb-6{margin-bottom:1.5rem}.mb-8{margin-bottom:2rem}.ml-1{margin-left:.25rem}.ml-2{margin-left:.5rem}.ml-4{margin-left:1rem}.mr-0\.5{margin-right:.125rem}.mr-1{margin-right:.25rem}.mt-0\.5{margin-top:.125rem}.mt-1{margin-top:.25rem}.mt-2{margin-top:.5rem}.mt-3{margin-top:.75rem}.mt-4{margin-top:1rem}.mt-5{margin-top:1.25rem}.mt-6{margin-top:1.5rem}.line-clamp-2{overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}.block{display:block}.inline{display:inline}.flex{display:flex}.inline-flex{display:inline-flex}.table{display:table}.\!grid{display:grid!important}.grid{display:grid}.hidden{display:none}.h-1\.5{height:.375rem}.h-10{height:2.5rem}.h-14{height:3.5rem}.h-20{height:5rem}.h-4{height:1rem}.h-48{height:12rem}.h-5{height:1.25rem}.h-6{height:1.5rem}.h-7{height:1.75rem}.h-9{height:2.25rem}.h-auto{height:auto}.h-full{height:100%}.max-h-40{max-height:10rem}.max-h-48{max-height:12rem}.max-h-72{max-height:18rem}.max-h-80{max-height:20rem}.max-h-\[50vh\]{max-height:50vh}.max-h-\[60vh\]{max-height:60vh}.max-h-\[80vh\]{max-height:80vh}.max-h-\[90vh\]{max-height:90vh}.w-1\/3{width:33.333333%}.w-10{width:2.5rem}.w-2\/3{width:66.666667%}.w-20{width:5rem}.w-24{width:6rem}.w-28{width:7rem}.w-4{width:1rem}.w-5{width:1.25rem}.w-7{width:1.75rem}.w-9{width:2.25rem}.w-full{width:100%}.w-px{width:1px}.min-w-0{min-width:0}.min-w-\[30\%\]{min-width:30%}.max-w-\[120px\]{max-width:120px}.max-w-\[140px\]{max-width:140px}.max-w-full{max-width:100%}.max-w-md{max-width:28rem}.max-w-sm{max-width:24rem}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.flex-grow{flex-grow:1}.border-collapse{border-collapse:collapse}.-translate-x-1\/2{--tw-translate-x:-50%}.-translate-x-1\/2,.-translate-y-1\/2{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.-translate-y-1\/2{--tw-translate-y:-50%}.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.cursor-grab{cursor:grab}.cursor-not-allowed{cursor:not-allowed}.cursor-pointer{cursor:pointer}.select-none{-webkit-user-select:none;-moz-user-select:none;user-select:none}.resize{resize:both}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.grid-cols-7{grid-template-columns:repeat(7,minmax(0,1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-end{align-items:flex-end}.items-center{align-items:center}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.justify-around{justify-content:space-around}.gap-1{gap:.25rem}.gap-1\.5{gap:.375rem}.gap-2{gap:.5rem}.gap-3{gap:.75rem}.gap-4{gap:1rem}.gap-6{gap:1.5rem}.gap-y-1{row-gap:.25rem}.space-y-0\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.125rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.125rem*var(--tw-space-y-reverse))}.space-y-1>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.25rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.25rem*var(--tw-space-y-reverse))}.space-y-2>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.5rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.5rem*var(--tw-space-y-reverse))}.space-y-3>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.75rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.75rem*var(--tw-space-y-reverse))}.space-y-4>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem*var(--tw-space-y-reverse))}.space-y-6>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.5rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.5rem*var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.overflow-y-auto{overflow-y:auto}.truncate{overflow:hidden;text-overflow:ellipsis}.truncate,.whitespace-nowrap{white-space:nowrap}.whitespace-pre-line{white-space:pre-line}.rounded{border-radius:.25rem}.rounded-2xl{border-radius:1rem}.rounded-3xl{border-radius:1.5rem}.rounded-\[28px\]{border-radius:28px}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:.5rem}.rounded-md{border-radius:.375rem}.rounded-xl{border-radius:.75rem}.rounded-b-3xl{border-bottom-right-radius:1.5rem;border-bottom-left-radius:1.5rem}.border{border-width:1px}.border-2{border-width:2px}.border-b{border-bottom-width:1px}.border-t{border-top-width:1px}.border-dashed{border-style:dashed}.border-black{--tw-border-opacity:1;border-color:rgb(0 0 0/var(--tw-border-opacity,1))}.border-blue-100{--tw-border-opacity:1;border-color:rgb(219 234 254/var(--tw-border-opacity,1))}.border-blue-200{--tw-border-opacity:1;border-color:rgb(191 219 254/var(--tw-border-opacity,1))}.border-blue-300{--tw-border-opacity:1;border-color:rgb(147 197 253/var(--tw-border-opacity,1))}.border-gray-100{--tw-border-opacity:1;border-color:rgb(243 244 246/var(--tw-border-opacity,1))}.border-gray-200{--tw-border-opacity:1;border-color:rgb(229 231 235/var(--tw-border-opacity,1))}.border-gray-50{--tw-border-opacity:1;border-color:rgb(249 250 251/var(--tw-border-opacity,1))}.border-green-100{--tw-border-opacity:1;border-color:rgb(220 252 231/var(--tw-border-opacity,1))}.border-green-200{--tw-border-opacity:1;border-color:rgb(187 247 208/var(--tw-border-opacity,1))}.border-green-500{--tw-border-opacity:1;border-color:rgb(34 197 94/var(--tw-border-opacity,1))}.border-indigo-100{--tw-border-opacity:1;border-color:rgb(224 231 255/var(--tw-border-opacity,1))}.border-indigo-600{--tw-border-opacity:1;border-color:rgb(79 70 229/var(--tw-border-opacity,1))}.border-orange-100{--tw-border-opacity:1;border-color:rgb(255 237 213/var(--tw-border-opacity,1))}.border-orange-200{--tw-border-opacity:1;border-color:rgb(254 215 170/var(--tw-border-opacity,1))}.border-pink-100{--tw-border-opacity:1;border-color:rgb(252 231 243/var(--tw-border-opacity,1))}.border-purple-200{--tw-border-opacity:1;border-color:rgb(233 213 255/var(--tw-border-opacity,1))}.border-red-200{--tw-border-opacity:1;border-color:rgb(254 202 202/var(--tw-border-opacity,1))}.border-transparent{border-color:transparent}.border-yellow-200{--tw-border-opacity:1;border-color:rgb(254 240 138/var(--tw-border-opacity,1))}.bg-\[\#F5F5F7\]{--tw-bg-opacity:1;background-color:rgb(245 245 247/var(--tw-bg-opacity,1))}.bg-black{--tw-bg-opacity:1;background-color:rgb(0 0 0/var(--tw-bg-opacity,1))}.bg-black\/50{background-color:rgba(0,0,0,.5)}.bg-black\/60{background-color:rgba(0,0,0,.6)}.bg-black\/90{background-color:rgba(0,0,0,.9)}.bg-blue-100{--tw-bg-opacity:1;background-color:rgb(219 234 254/var(--tw-bg-opacity,1))}.bg-blue-50{--tw-bg-opacity:1;background-color:rgb(239 246 255/var(--tw-bg-opacity,1))}.bg-gray-100{--tw-bg-opacity:1;background-color:rgb(243 244 246/var(--tw-bg-opacity,1))}.bg-gray-200{--tw-bg-opacity:1;background-color:rgb(229 231 235/var(--tw-bg-opacity,1))}.bg-gray-300{--tw-bg-opacity:1;background-color:rgb(209 213 219/var(--tw-bg-opacity,1))}.bg-gray-50{--tw-bg-opacity:1;background-color:rgb(249 250 251/var(--tw-bg-opacity,1))}.bg-green-100{--tw-bg-opacity:1;background-color:rgb(220 252 231/var(--tw-bg-opacity,1))}.bg-green-50{--tw-bg-opacity:1;background-color:rgb(240 253 244/var(--tw-bg-opacity,1))}.bg-green-500{--tw-bg-opacity:1;background-color:rgb(34 197 94/var(--tw-bg-opacity,1))}.bg-green-600{--tw-bg-opacity:1;background-color:rgb(22 163 74/var(--tw-bg-opacity,1))}.bg-indigo-400{--tw-bg-opacity:1;background-color:rgb(129 140 248/var(--tw-bg-opacity,1))}.bg-indigo-50{--tw-bg-opacity:1;background-color:rgb(238 242 255/var(--tw-bg-opacity,1))}.bg-indigo-600{--tw-bg-opacity:1;background-color:rgb(79 70 229/var(--tw-bg-opacity,1))}.bg-orange-400{--tw-bg-opacity:1;background-color:rgb(251 146 60/var(--tw-bg-opacity,1))}.bg-orange-50{--tw-bg-opacity:1;background-color:rgb(255 247 237/var(--tw-bg-opacity,1))}.bg-pink-50{--tw-bg-opacity:1;background-color:rgb(253 242 248/var(--tw-bg-opacity,1))}.bg-purple-50{--tw-bg-opacity:1;background-color:rgb(250 245 255/var(--tw-bg-opacity,1))}.bg-red-100{--tw-bg-opacity:1;background-color:rgb(254 226 226/var(--tw-bg-opacity,1))}.bg-red-50{--tw-bg-opacity:1;background-color:rgb(254 242 242/var(--tw-bg-opacity,1))}.bg-red-500{--tw-bg-opacity:1;background-color:rgb(239 68 68/var(--tw-bg-opacity,1))}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.bg-yellow-400{--tw-bg-opacity:1;background-color:rgb(250 204 21/var(--tw-bg-opacity,1))}.bg-yellow-50{--tw-bg-opacity:1;background-color:rgb(254 252 232/var(--tw-bg-opacity,1))}.bg-gradient-to-tr{background-image:linear-gradient(to top right,var(--tw-gradient-stops))}.from-gray-800{--tw-gradient-from:#1f2937 var(--tw-gradient-from-position);--tw-gradient-to:rgba(31,41,55,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.to-gray-500{--tw-gradient-to:#6b7280 var(--tw-gradient-to-position)}.object-contain{-o-object-fit:contain;object-fit:contain}.object-cover{-o-object-fit:cover;object-fit:cover}.p-0\.5{padding:.125rem}.p-1{padding:.25rem}.p-2{padding:.5rem}.p-2\.5{padding:.625rem}.p-3{padding:.75rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.p-8{padding:2rem}.px-0\.5{padding-left:.125rem;padding-right:.125rem}.px-1{padding-left:.25rem;padding-right:.25rem}.px-1\.5{padding-left:.375rem;padding-right:.375rem}.px-2{padding-left:.5rem;padding-right:.5rem}.px-2\.5{padding-left:.625rem;padding-right:.625rem}.px-3{padding-left:.75rem;padding-right:.75rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.py-0\.5{padding-top:.125rem;padding-bottom:.125rem}.py-1{padding-top:.25rem;padding-bottom:.25rem}.py-1\.5{padding-top:.375rem;padding-bottom:.375rem}.py-10{padding-top:2.5rem;padding-bottom:2.5rem}.py-2{padding-top:.5rem;padding-bottom:.5rem}.py-2\.5{padding-top:.625rem;padding-bottom:.625rem}.py-3{padding-top:.75rem;padding-bottom:.75rem}.py-3\.5{padding-top:.875rem;padding-bottom:.875rem}.py-4{padding-top:1rem;padding-bottom:1rem}.py-6{padding-top:1.5rem;padding-bottom:1.5rem}.py-8{padding-top:2rem;padding-bottom:2rem}.pb-1{padding-bottom:.25rem}.pb-2{padding-bottom:.5rem}.pb-3{padding-bottom:.75rem}.pb-4{padding-bottom:1rem}.pr-1{padding-right:.25rem}.pr-10{padding-right:2.5rem}.pr-14{padding-right:3.5rem}.pr-2{padding-right:.5rem}.pr-8{padding-right:2rem}.pt-1{padding-top:.25rem}.pt-2{padding-top:.5rem}.pt-3{padding-top:.75rem}.pt-4{padding-top:1rem}.text-left{text-align:left}.text-center{text-align:center}.text-right{text-align:right}.font-mono{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace}.text-2xl{font-size:1.5rem;line-height:2rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-\[12px\]{font-size:12px}.text-\[14px\]{font-size:14px}.text-\[9px\]{font-size:9px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xs{font-size:.75rem;line-height:1rem}.font-black{font-weight:900}.font-bold{font-weight:700}.font-medium{font-weight:500}.font-normal{font-weight:400}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.italic{font-style:italic}.leading-none{line-height:1}.leading-relaxed{line-height:1.625}.tracking-tight{letter-spacing:-.025em}.text-amber-600{--tw-text-opacity:1;color:rgb(217 119 6/var(--tw-text-opacity,1))}.text-black{--tw-text-opacity:1;color:rgb(0 0 0/var(--tw-text-opacity,1))}.text-blue-400{--tw-text-opacity:1;color:rgb(96 165 250/var(--tw-text-opacity,1))}.text-blue-500{--tw-text-opacity:1;color:rgb(59 130 246/var(--tw-text-opacity,1))}.text-blue-600{--tw-text-opacity:1;color:rgb(37 99 235/var(--tw-text-opacity,1))}.text-blue-700{--tw-text-opacity:1;color:rgb(29 78 216/var(--tw-text-opacity,1))}.text-gray-300{--tw-text-opacity:1;color:rgb(209 213 219/var(--tw-text-opacity,1))}.text-gray-400{--tw-text-opacity:1;color:rgb(156 163 175/var(--tw-text-opacity,1))}.text-gray-500{--tw-text-opacity:1;color:rgb(107 114 128/var(--tw-text-opacity,1))}.text-gray-600{--tw-text-opacity:1;color:rgb(75 85 99/var(--tw-text-opacity,1))}.text-gray-700{--tw-text-opacity:1;color:rgb(55 65 81/var(--tw-text-opacity,1))}.text-green-400{--tw-text-opacity:1;color:rgb(74 222 128/var(--tw-text-opacity,1))}.text-green-500{--tw-text-opacity:1;color:rgb(34 197 94/var(--tw-text-opacity,1))}.text-green-600{--tw-text-opacity:1;color:rgb(22 163 74/var(--tw-text-opacity,1))}.text-green-700{--tw-text-opacity:1;color:rgb(21 128 61/var(--tw-text-opacity,1))}.text-indigo-400{--tw-text-opacity:1;color:rgb(129 140 248/var(--tw-text-opacity,1))}.text-indigo-500{--tw-text-opacity:1;color:rgb(99 102 241/var(--tw-text-opacity,1))}.text-indigo-600{--tw-text-opacity:1;color:rgb(79 70 229/var(--tw-text-opacity,1))}.text-indigo-700{--tw-text-opacity:1;color:rgb(67 56 202/var(--tw-text-opacity,1))}.text-neutral-600{--tw-text-opacity:1;color:rgb(82 82 82/var(--tw-text-opacity,1))}.text-neutral-800{--tw-text-opacity:1;color:rgb(38 38 38/var(--tw-text-opacity,1))}.text-orange-500{--tw-text-opacity:1;color:rgb(249 115 22/var(--tw-text-opacity,1))}.text-orange-600{--tw-text-opacity:1;color:rgb(234 88 12/var(--tw-text-opacity,1))}.text-pink-500{--tw-text-opacity:1;color:rgb(236 72 153/var(--tw-text-opacity,1))}.text-pink-600{--tw-text-opacity:1;color:rgb(219 39 119/var(--tw-text-opacity,1))}.text-purple-600{--tw-text-opacity:1;color:rgb(147 51 234/var(--tw-text-opacity,1))}.text-red-300{--tw-text-opacity:1;color:rgb(252 165 165/var(--tw-text-opacity,1))}.text-red-400{--tw-text-opacity:1;color:rgb(248 113 113/var(--tw-text-opacity,1))}.text-red-500{--tw-text-opacity:1;color:rgb(239 68 68/var(--tw-text-opacity,1))}.text-red-600{--tw-text-opacity:1;color:rgb(220 38 38/var(--tw-text-opacity,1))}.text-red-700{--tw-text-opacity:1;color:rgb(185 28 28/var(--tw-text-opacity,1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.text-yellow-500{--tw-text-opacity:1;color:rgb(234 179 8/var(--tw-text-opacity,1))}.underline{text-decoration-line:underline}.line-through{text-decoration-line:line-through}.no-underline{text-decoration-line:none}.decoration-dotted{text-decoration-style:dotted}.accent-black{accent-color:#000}.opacity-0{opacity:0}.opacity-50{opacity:.5}.opacity-60{opacity:.6}.opacity-70{opacity:.7}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgba(0,0,0,.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color)}.shadow-2xl,.shadow-lg{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgba(0,0,0,.1),0 4px 6px -4px rgba(0,0,0,.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color),0 4px 6px -4px var(--tw-shadow-color)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgba(0,0,0,.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color)}.shadow-sm,.shadow-xl{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-xl{--tw-shadow:0 20px 25px -5px rgba(0,0,0,.1),0 8px 10px -6px rgba(0,0,0,.1);--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color),0 8px 10px -6px var(--tw-shadow-color)}.outline-none{outline:2px solid transparent;outline-offset:2px}.outline{outline-style:solid}.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.backdrop-filter{-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-colors{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-opacity{transition-property:opacity;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-transform{transition-property:transform;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.duration-300{transition-duration:.3s}.file\:mr-2::file-selector-button{margin-right:.5rem}.file\:rounded-lg::file-selector-button{border-radius:.5rem}.file\:border-0::file-selector-button{border-width:0}.file\:bg-gray-100::file-selector-button{--tw-bg-opacity:1;background-color:rgb(243 244 246/var(--tw-bg-opacity,1))}.file\:px-3::file-selector-button{padding-left:.75rem;padding-right:.75rem}.file\:py-1::file-selector-button{padding-top:.25rem;padding-bottom:.25rem}.file\:text-xs::file-selector-button{font-size:.75rem;line-height:1rem}.after\:absolute:after{content:var(--tw-content);position:absolute}.after\:left-\[2px\]:after{content:var(--tw-content);left:2px}.after\:top-\[2px\]:after{content:var(--tw-content);top:2px}.after\:h-4:after{content:var(--tw-content);height:1rem}.after\:w-4:after{content:var(--tw-content);width:1rem}.after\:rounded-full:after{content:var(--tw-content);border-radius:9999px}.after\:bg-white:after{content:var(--tw-content);--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.after\:transition-all:after{content:var(--tw-content);transition-property:all;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.last\:border-0:last-child{border-width:0}.empty\:hidden:empty{display:none}.hover\:bg-blue-100:hover{--tw-bg-opacity:1;background-color:rgb(219 234 254/var(--tw-bg-opacity,1))}.hover\:bg-blue-50:hover{--tw-bg-opacity:1;background-color:rgb(239 246 255/var(--tw-bg-opacity,1))}.hover\:bg-gray-100:hover{--tw-bg-opacity:1;background-color:rgb(243 244 246/var(--tw-bg-opacity,1))}.hover\:bg-gray-200:hover{--tw-bg-opacity:1;background-color:rgb(229 231 235/var(--tw-bg-opacity,1))}.hover\:bg-gray-50:hover{--tw-bg-opacity:1;background-color:rgb(249 250 251/var(--tw-bg-opacity,1))}.hover\:bg-red-50:hover{--tw-bg-opacity:1;background-color:rgb(254 242 242/var(--tw-bg-opacity,1))}.hover\:text-black:hover{--tw-text-opacity:1;color:rgb(0 0 0/var(--tw-text-opacity,1))}.hover\:text-blue-500:hover{--tw-text-opacity:1;color:rgb(59 130 246/var(--tw-text-opacity,1))}.hover\:text-gray-500:hover{--tw-text-opacity:1;color:rgb(107 114 128/var(--tw-text-opacity,1))}.hover\:text-green-600:hover{--tw-text-opacity:1;color:rgb(22 163 74/var(--tw-text-opacity,1))}.hover\:text-red-500:hover{--tw-text-opacity:1;color:rgb(239 68 68/var(--tw-text-opacity,1))}.hover\:text-red-600:hover{--tw-text-opacity:1;color:rgb(220 38 38/var(--tw-text-opacity,1))}.hover\:opacity-100:hover{opacity:1}.focus\:border-black:focus{--tw-border-opacity:1;border-color:rgb(0 0 0/var(--tw-border-opacity,1))}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.active\:scale-90:active{--tw-scale-x:.9;--tw-scale-y:.9}.active\:scale-90:active,.active\:scale-95:active{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.active\:scale-95:active{--tw-scale-x:.95;--tw-scale-y:.95}.active\:scale-\[0\.98\]:active{--tw-scale-x:0.98;--tw-scale-y:0.98;transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.active\:bg-blue-100:active{--tw-bg-opacity:1;background-color:rgb(219 234 254/var(--tw-bg-opacity,1))}.peer:checked~.peer-checked\:bg-blue-500{--tw-bg-opacity:1;background-color:rgb(59 130 246/var(--tw-bg-opacity,1))}.peer:checked~.peer-checked\:after\:translate-x-full:after{content:var(--tw-content);--tw-translate-x:100%;transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}</style>
 </head>
 <body class="flex flex-col items-center p-4 pb-safe">
 
@@ -943,6 +943,13 @@
     <div id="toast" class="fixed top-10 left-1/2 -translate-x-1/2 bg-black/90 text-white px-6 py-3 rounded-full text-sm font-medium opacity-0 pointer-events-none transition-all duration-300 z-[1100]">Thông báo</div>
 
     <script>
+        // ===== Tải thư viện khi cần (Chart.js chỉ cần ở tab Doanh thu, html2canvas chỉ khi xuất ảnh) =====
+        const _libP = {};
+        window.loadLib = function(src) { return _libP[src] || (_libP[src] = new Promise((res, rej) => { const el = document.createElement('script'); el.src = src; el.onload = res; el.onerror = () => { delete _libP[src]; rej(new Error('Không tải được thư viện (kiểm tra mạng)')); }; document.head.appendChild(el); })); };
+        window.ensureChart = () => typeof Chart !== 'undefined' ? Promise.resolve() : loadLib('https://cdn.jsdelivr.net/npm/chart.js');
+        window.ensureHtml2canvas = () => typeof html2canvas !== 'undefined' ? Promise.resolve() : loadLib('https://html2canvas.hertzen.com/dist/html2canvas.min.js');
+        // Ghi localStorage chỉ khi nội dung thật sự đổi (tránh ghi lại cả kho dữ liệu lớn vô ích)
+        window.lsSet = function(k, v) { let s; try { s = typeof v === 'string' ? v : JSON.stringify(v); } catch (e) { return false; } try { if (localStorage.getItem(k) === s) return false; localStorage.setItem(k, s); } catch (e) { console.error('lsSet', k, e); if (!window._quotaWarned && typeof showToast === 'function') { window._quotaWarned = true; showToast('⚠ Bộ nhớ máy đầy, dữ liệu chưa lưu được trên máy này! Hãy đồng bộ lên Google Sheet và xóa bớt ảnh nền/logo.'); } return false; } return true; };
         const DEFAULT_GAS_URL = "https://script.google.com/macros/s/AKfycbxWMGWUMQcFmXmv_Zc54EsRh-amNkfE5De7LWL99I7BFUbY5WJZLk_j9KYIEgc4jLUu/exec"; 
 
         window.normalizePhone = function(phone) {
@@ -1196,6 +1203,8 @@
         const permNorm = (s) => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/gi, 'd').toLowerCase().replace(/\s+/g, ' ').trim();
         window.isLimitedUser = function() { return !!(currentUser && currentUser.role !== 'admin' && permNorm(currentUser.username) === permNorm(LIMITED_USERNAME)); };
         window.isLimitedShipper = function(name) { return permNorm(name) === permNorm(LIMITED_SHIPPER); };
+        // Thao tác ghi chỉ dành cho Admin (ngoài việc ẩn nút trên giao diện, hàm cũng tự chặn nếu tài khoản không phải Admin)
+        window.adminOnly = function() { if (currentUser && currentUser.role === 'admin') return false; showToast('Chỉ tài khoản Admin được thực hiện thao tác này'); return true; };
         window.denyViewOnly = function() { showToast('Tài khoản của bạn chỉ có quyền xem mục này'); };
 
         function applyRoleRestrictions() {
@@ -1226,12 +1235,12 @@
                 btnOpenTrash.style.display = ''; // Hiển thị nút Thùng rác cho admin
                 if (sumTotalBox) sumTotalBox.style.display = '';
             }
-            switchTab('order'); 
+            switchTab('order', true); 
         }
 
         function initApp() {
             document.getElementById('gasUrl').value = appSettings.gasUrl || ''; document.getElementById('orderDate').value = formatFullDate(selectedDate);
-            renderProductsList(); renderUsers(); renderCrmList(); renderShipperManagementList(); populateShipperDropdowns(); renderShippingStats();
+            renderProductsList(); populateShipperDropdowns(); // CRM, Giao hàng, Người dùng: chỉ vẽ khi mở tab đó (switchTab) cho app khởi động nhẹ
             
             if (appSettings.qrCode) { document.getElementById('qrPreview').src = appSettings.qrCode; document.getElementById('qrPreview').classList.remove('hidden-section'); }
             
@@ -1253,11 +1262,19 @@
 
             if (document.querySelectorAll('#productList > div').length === 0) addProductRow();
             if(window.renderInvoicePreview) renderInvoicePreview();
+            // iPhone có thể tự đóng app nền để giải phóng RAM: mở lại thì quay về đúng tab đang xem (trong vòng 3 giờ)
+            try {
+                const lt = JSON.parse(localStorage.getItem('lastTab') || 'null');
+                if (lt && lt.t && lt.t !== 'order' && Date.now() - lt.at < 3 * 3600 * 1000) {
+                    const bt = document.getElementById('btn-tab-' + lt.t);
+                    if (bt && bt.style.display !== 'none' && !bt.classList.contains('hidden-section')) switchTab(lt.t);
+                }
+            } catch (e) {}
         }
 
         function logAction(action, details) {
             if (!currentUser) return; logsDB.push({ timestamp: new Date().toLocaleString('vi-VN'), username: currentUser.username, action: action, details: details });
-            localStorage.setItem('myLogs', JSON.stringify(logsDB)); if (isCloudSyncReady && appSettings.gasUrl) syncToGoogle();
+            schedSave(); if (isCloudSyncReady && appSettings.gasUrl) syncToGoogle();
         }
 
         function formatCurrency(n) { return new Intl.NumberFormat('vi-VN', {style: 'currency', currency: 'VND'}).format(n).replace('₫', 'đ'); }
@@ -1646,7 +1663,7 @@
             document.getElementById('pf-pool').innerHTML = arr.length ? arr.map(p => `<label class="flex items-center gap-2 text-sm py-1"><input type="checkbox" data-n="${pe(p.name)}" ${pfPool.includes(p.name) ? 'checked' : ''} onchange="togglePool(this.dataset.n,this.checked)"><span>${p.code ? '[' + pe(p.code) + '] ' : ''}${pe(p.name)}</span></label>`).join('') : '<p class="text-xs text-gray-400">Chưa có sản phẩm</p>';
         };
         window.togglePool = function(n, on) { pfPool = pfPool.filter(x => x !== n); if (on) pfPool.push(n); };
-        window.openPromoForm = function(id) {
+        window.openPromoForm = function(id) { if (adminOnly()) return;
             const opts = '<option value="">-- Chọn sản phẩm --</option>' + productsDB.map(p => `<option value="${pe(p.name)}">${p.code ? '[' + pe(p.code) + '] ' : ''}${pe(p.name)}</option>`).join('');
             document.getElementById('pf-prodA').innerHTML = opts; document.getElementById('pf-prodB').innerHTML = opts;
             document.getElementById('pf-type').innerHTML = Object.entries(PROMO_TYPES).map(([k, v]) => `<option value="${k}">${v.label}</option>`).join('');
@@ -1669,7 +1686,7 @@
             document.getElementById('promoForm').scrollIntoView({ behavior: 'smooth', block: 'start' });
         };
         window.closePromoForm = function() { document.getElementById('promoForm').classList.add('hidden-section'); };
-        window.savePromo = function() {
+        window.savePromo = function() { if (adminOnly()) return;
             const g = i => document.getElementById(i).value, n = i => parseFloat(g(i)) || 0;
             const type = g('pf-type'), t = PROMO_TYPES[type], name = g('pf-name').trim();
             if (!name) return showToast('Nhập tên chương trình!');
@@ -1698,18 +1715,27 @@
             logAction('KHUYẾN MÃI', `${old ? 'Sửa' : 'Tạo'} CTKM [${name}]`);
             saveData(); closePromoForm(); renderPromos(); calcTotal(); showToast('Đã lưu CTKM');
         };
-        window.togglePromo = function(id) { const p = promosDB.find(x => x.id === id); if (p) { p.active = !p.active; p._updatedAt = Date.now(); saveData(); renderPromos(); calcTotal(); } };
-        window.deletePromo = function(id) {
+        window.togglePromo = function(id) { if (adminOnly()) return; const p = promosDB.find(x => x.id === id); if (p) { p.active = !p.active; p._updatedAt = Date.now(); saveData(); renderPromos(); calcTotal(); } };
+        window.deletePromo = function(id) { if (adminOnly()) return;
             if (!confirm('Xóa chương trình khuyến mãi này?')) return;
             const p = promosDB.find(x => x.id === id); if (p) { p.deleted = true; p.active = false; p._updatedAt = Date.now(); logAction('KHUYẾN MÃI', `Xóa CTKM [${p.name}]`); saveData(); renderPromos(); calcTotal(); }
         };
 
+        // Ghi dữ liệu vào bộ nhớ máy: gom nhiều lần bấm lưu liên tiếp thành 1 lần (150ms) và chỉ ghi phần nào thật sự thay đổi.
+        // Luôn ghi ngay khi app bị ẩn/đóng (chuyển app trên iPhone) để không mất dữ liệu.
+        let _saveT = null, _dirty = false; window._noFlush = false;
+        window.flushSave = function() {
+            if (_saveT) { clearTimeout(_saveT); _saveT = null; } if (window._noFlush || !_dirty) return; _dirty = false; // chỉ ghi khi máy này có thay đổi, tránh ghi đè dữ liệu khi mở nhiều tab
+            lsSet('myOrders', ordersDB); lsSet('myProds', productsDB); lsSet('myCustomers', customersDB); lsSet('mySettings', appSettings);
+            lsSet('myShippers', shippersDB); lsSet('myPromos', promosDB); lsSet('myCapacity', capacityDB); lsSet('myLogs', logsDB);
+        };
+        window.schedSave = function() { _dirty = true; if (_saveT) clearTimeout(_saveT); _saveT = setTimeout(window.flushSave, 150); };
         window.saveData = function() {
-            localStorage.setItem('myOrders', JSON.stringify(ordersDB)); localStorage.setItem('myProds', JSON.stringify(productsDB));
-            localStorage.setItem('myCustomers', JSON.stringify(customersDB)); localStorage.setItem('mySettings', JSON.stringify(appSettings)); 
-            localStorage.setItem('myShippers', JSON.stringify(shippersDB)); localStorage.setItem('myPromos', JSON.stringify(promosDB)); localStorage.setItem('myCapacity', JSON.stringify(capacityDB));
+            schedSave();
             if (appSettings.gasUrl) syncToGoogle();
         }
+        document.addEventListener('visibilitychange', () => { if (document.hidden) flushSave(); });
+        window.addEventListener('pagehide', () => flushSave());
 
         /* Đồng bộ 2 Chiều - Khắc phục mất dữ liệu */
         function mergeDataLists(localList, cloudList) {
@@ -2044,7 +2070,7 @@
             }
             else { ordersDB.unshift(order); logAction('TẠO ĐƠN', `Lên đơn hàng mới [${currentId}] trị giá ${formatCurrency(order.total)}`); }
             
-            saveData(); showToast("Đã lưu đơn hàng");
+            saveData(); flushSave(); showToast("Đã lưu đơn hàng"); // đơn mới ghi xuống máy ngay, không chờ
             
             document.getElementById('custName').value = ''; document.getElementById('custPhone').value = ''; document.getElementById('shippingAddress').value = ''; document.getElementById('shippingFee').value = ''; document.getElementById('shippingShipper').value = ''; document.getElementById('orderSource').value = '';
             orderPromoIds = []; document.getElementById('discountType').value = 'amount'; document.getElementById('discountValue').value = '';
@@ -2490,7 +2516,8 @@
             const el2 = document.getElementById('filterToDate'); if (el2) el2.value = '';
             switchTab('stats');
         };
-        window.switchTab = function(tabId) {
+        window.switchTab = function(tabId, noSave) {
+            if (!noSave) try { localStorage.setItem('lastTab', JSON.stringify({ t: tabId, at: Date.now() })); } catch (e) {}
             const tabs = ['order', 'revenue', 'stats', 'capacity', 'shipping', 'products', 'promos', 'crm', 'settings'];
             tabs.forEach((t) => {
                 const btn = document.getElementById(`btn-tab-${t}`); const content = document.getElementById(`tab-${t}`);
@@ -2502,7 +2529,7 @@
             if(tabId === 'stats') { document.getElementById('selectAllBtn').checked = false; renderStats(); }
             if(tabId === 'crm') { renderCrmList(); }
             if(tabId === 'promos') { renderPromos(); }
-            if(tabId === 'settings') { renderSalesDaysSettings(); }
+            if(tabId === 'settings') { renderSalesDaysSettings(); renderUsers(); }
             if(tabId === 'capacity') { renderCapacity(); }
             if(tabId === 'revenue') { renderRevenueCharts(); }
             if(tabId === 'shipping') { renderShipperManagementList(); populateShipperDropdowns(); renderShippingStats(); }
@@ -2515,7 +2542,7 @@
         const capYmd = (d) => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
         const capEsc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
         const capKey = (date, name) => `${date}|${name}`;
-        function capSave() { try { localStorage.setItem('myCapacity', JSON.stringify(capacityDB)); } catch (e) { console.error(e); } }
+        function capSave() { try { lsSet('myCapacity', capacityDB); } catch (e) { console.error(e); } }
         // Giữ số lượng của 90 ngày gần nhất (khớp với Apps Script) để dữ liệu không phình to
         function capPrune(list) {
             const d = new Date(); d.setDate(d.getDate() - 90); const cutoff = capYmd(d);
@@ -2684,6 +2711,7 @@
             list.innerHTML = shown.length ? shown.map(r => `<div><div class="flex justify-between text-xs"><span class="font-semibold truncate pr-2">${pe(r.name)} <span class="text-gray-400 font-normal">• ${r.qty} cái</span></span><span class="font-bold text-green-600 whitespace-nowrap">${formatCurrency(Math.round(r.rev))}</span></div><div class="h-1.5 bg-gray-100 rounded-full mt-1 overflow-hidden"><div class="h-full bg-indigo-400 rounded-full" style="width:${Math.round(r.rev / max * 100)}%"></div></div></div>`).join('') : '<p class="text-xs text-gray-400 italic py-2">Chưa có dữ liệu thanh toán</p>';
         };
         window.renderRevenueCharts = function() {
+            if (typeof Chart === 'undefined') { ensureChart().then(() => { if (!document.getElementById('tab-revenue').classList.contains('hidden-section')) renderRevenueCharts(); }).catch(e => showToast('Không tải được biểu đồ: ' + e.message)); return; }
             const fromStr = document.getElementById('revFromDate').value; 
             const toStr = document.getElementById('revToDate').value;
             let fromDate = fromStr ? new Date(fromStr) : new Date('2000-01-01'); fromDate.setHours(0,0,0,0);
@@ -2776,7 +2804,7 @@
         };
 
         window.openDatePicker = function() { calDate = new Date(selectedDate); renderCalendar(); document.getElementById('dateModal').classList.remove('opacity-0', 'pointer-events-none'); };
-        window.closeModal = function(id) { document.getElementById(id).classList.add('opacity-0', 'pointer-events-none'); };
+        window.closeModal = function(id) { document.getElementById(id).classList.add('opacity-0', 'pointer-events-none'); if (id === 'imageModal') setTimeout(() => { const im = document.getElementById('exportedImage'); if (im && document.getElementById('imageModal').classList.contains('opacity-0')) im.removeAttribute('src'); }, 400); };
         window.changeMonth = function(delta) { calDate.setMonth(calDate.getMonth() + delta); renderCalendar(); };
         
         window.renderCalendar = function() {
@@ -2955,8 +2983,7 @@
                 info.innerText = orderPromoIds.length ? ((d > 0 || gt) ? `Đã áp dụng ${m.applied.length}/${orderPromoIds.length} CTKM` + (d > 0 ? ` - giảm ${formatCurrency(d)}` : '') + (gt ? ` - ${gt}` : '') : 'Chưa đủ điều kiện áp dụng CTKM đã chọn') : '';
             }
             document.getElementById('totalPrice').innerText = formatCurrency(m.total);
-            try { refreshStockWarnings(); } catch (e) {}
-            try { refreshClosedNotice(); } catch (e) {}
+            clearTimeout(window._calcAuxT); window._calcAuxT = setTimeout(() => { try { refreshStockWarnings(); } catch (e) {} try { refreshClosedNotice(); } catch (e) {} }, 150); // việc quét kho đơn nặng: gom lại khi đang gõ
         };
         window.resolveConfirm = function(val) { if(confirmResolver) { confirmResolver(val); confirmResolver = null; } };
 
@@ -2965,7 +2992,7 @@
         window.updateBulkBar = function() { const bar = document.getElementById('bulkActionBar'); document.getElementById('bulkCount').innerText = `${selectedOrders.size} đơn`; selectedOrders.size > 0 ? bar.classList.add('active') : bar.classList.remove('active'); };
         
         // SOFT DELETE AN TOÀN
-        window.bulkDelete = function() { 
+        window.bulkDelete = function() { if (adminOnly()) return; 
             if (isLimitedUser()) return denyViewOnly();
             logAction('XÓA ĐƠN', `Chuyển vào thùng rác ${selectedOrders.size} đơn hàng`); 
             ordersDB.forEach(o => {
@@ -3015,7 +3042,7 @@
             document.getElementById('trashModal').classList.remove('hidden-section');
         };
 
-        window.restoreOrder = function(id) {
+        window.restoreOrder = function(id) { if (adminOnly()) return;
             const order = ordersDB.find(o => o.id === id);
             if(order) {
                 order.isDeleted = false;
@@ -3176,18 +3203,18 @@
                 </div>
             `;
             
-            showToast("Đang tạo ảnh..."); setTimeout(() => { html2canvas(w, { scale: 2, useCORS: true, backgroundColor: '#FFFFFF' }).then(canvas => { const imgData = canvas.toDataURL('image/png'); w.innerHTML = ''; openImageModal(imgData); if (!preview) logAction('XUẤT HÓA ĐƠN', `Xuất ảnh hóa đơn đơn hàng [${o.id}]`); }).catch(err => { showToast("Lỗi xuất ảnh!"); console.error(err); }); }, 500);
+            showToast("Đang tạo ảnh..."); setTimeout(() => { ensureHtml2canvas().then(() => html2canvas(w, { scale: 2, useCORS: true, backgroundColor: '#FFFFFF' })).then(canvas => { const imgData = canvas.toDataURL('image/png'); w.innerHTML = ''; openImageModal(imgData); if (!preview) logAction('XUẤT HÓA ĐƠN', `Xuất ảnh hóa đơn đơn hàng [${o.id}]`); }).catch(err => { showToast("Lỗi xuất ảnh!"); console.error(err); }); }, 500);
         };
 
-        window.handleQRUpload = function(event) {
+        window.handleQRUpload = function(event) { if (adminOnly()) return;
             const file = event.target.files[0]; if (!file) return; const reader = new FileReader();
-            reader.onload = function(e) { appSettings.qrCode = e.target.result; document.getElementById('qrPreview').src = appSettings.qrCode; document.getElementById('qrPreview').classList.remove('hidden-section'); saveData(); showToast("Đã cập nhật mã QR"); logAction('CÀI ĐẶT', 'Cập nhật mã QR thanh toán mới'); if(window.renderInvoicePreview) renderInvoicePreview(); }; reader.readAsDataURL(file);
+            reader.onload = function(e) { const im = new Image(); im.onerror = () => showToast('Không đọc được ảnh QR'); im.onload = function() { let w = im.width, h = im.height; const mx = 600; if (w > mx || h > mx) { if (w > h) { h = Math.round(h * mx / w); w = mx; } else { w = Math.round(w * mx / h); h = mx; } } const cv = document.createElement('canvas'); cv.width = w; cv.height = h; const cx = cv.getContext('2d'); cx.fillStyle = '#fff'; cx.fillRect(0, 0, w, h); cx.drawImage(im, 0, 0, w, h); appSettings.qrCode = cv.toDataURL('image/png'); document.getElementById('qrPreview').src = appSettings.qrCode; document.getElementById('qrPreview').classList.remove('hidden-section'); saveData(); showToast("Đã cập nhật mã QR"); logAction('CÀI ĐẶT', 'Cập nhật mã QR thanh toán mới'); if(window.renderInvoicePreview) renderInvoicePreview(); }; im.src = e.target.result; }; reader.readAsDataURL(file);
         };
-        window.removeQR = function() { appSettings.qrCode = null; document.getElementById('qrPreview').classList.add('hidden-section'); document.getElementById('qrPreview').src = ''; document.getElementById('qrUpload').value = ''; saveData(); showToast("Đã xóa mã QR"); logAction('CÀI ĐẶT', 'Xóa mã QR thanh toán'); if(window.renderInvoicePreview) renderInvoicePreview(); };
-        window.updateInvoiceSettings = function() {
+        window.removeQR = function() { if (adminOnly()) return; appSettings.qrCode = null; document.getElementById('qrPreview').classList.add('hidden-section'); document.getElementById('qrPreview').src = ''; document.getElementById('qrUpload').value = ''; saveData(); showToast("Đã xóa mã QR"); logAction('CÀI ĐẶT', 'Xóa mã QR thanh toán'); if(window.renderInvoicePreview) renderInvoicePreview(); };
+        window.updateInvoiceSettings = function() { if (adminOnly()) return;
             appSettings.invoiceConfig.shopName = document.getElementById('invShopName').value; appSettings.invoiceConfig.thankYouText = document.getElementById('invThankYou').value; appSettings.invoiceConfig.showPhone = document.getElementById('invShowPhone').checked; appSettings.invoiceConfig.showDate = document.getElementById('invShowDate').checked; appSettings.invoiceConfig.showDelivery = document.getElementById('invShowDelivery').checked; appSettings.invoiceConfig.showAddress = document.getElementById('invShowAddress').checked; appSettings.invoiceConfig.showNote = document.getElementById('invShowNote').checked; appSettings.invoiceConfig.showQR = document.getElementById('invShowQR').checked; appSettings.invoiceConfig.logoPosition = document.getElementById('invLogoPos').value; appSettings.invoiceConfig.qrPosition = document.getElementById('invQrPos').value; appSettings.invoiceConfig.notePosition = document.getElementById('invNotePos').value; saveData(); showToast("Đã lưu thiết kế"); if(window.renderInvoicePreview) renderInvoicePreview();
         };
-        window.handleAdvancedImageUpload = function(event, type) {
+        window.handleAdvancedImageUpload = function(event, type) { if (adminOnly()) return;
             const file = event.target.files[0]; if(!file) return; const reader = new FileReader();
             reader.onload = function(e) {
                 const img = new Image(); img.onload = function() {
@@ -3198,7 +3225,7 @@
                 }; img.src = e.target.result;
             }; reader.readAsDataURL(file);
         };
-        window.removeAdvancedImage = function(type) { appSettings.invoiceConfig[type] = null; const previewId = type === 'logo' ? 'invLogoPreview' : 'invBgPreview'; document.getElementById(previewId).src = ''; document.getElementById(previewId).classList.add('hidden-section'); saveData(); showToast("Đã xóa ảnh"); if(window.renderInvoicePreview) renderInvoicePreview(); };
+        window.removeAdvancedImage = function(type) { if (adminOnly()) return; appSettings.invoiceConfig[type] = null; const previewId = type === 'logo' ? 'invLogoPreview' : 'invBgPreview'; document.getElementById(previewId).src = ''; document.getElementById(previewId).classList.add('hidden-section'); saveData(); showToast("Đã xóa ảnh"); if(window.renderInvoicePreview) renderInvoicePreview(); };
 
         // === CÁC HÀM XỬ LÝ SHIPPING ===
         window.addShipper = function() {
@@ -3567,14 +3594,14 @@
             });
             list.innerHTML = html;
         };
-        window.saveUser = function(username) { const pwd = document.getElementById(`pwd-${username}`).value; const role = document.getElementById(`role-${username}`).value; const user = usersDB.find(u => u.username === username); if (user) { user.password = pwd; user.role = role; localStorage.setItem('myUsers', JSON.stringify(usersDB)); showToast("Đã cập nhật User"); logAction('PHÂN QUYỀN', `Cập nhật quyền/mật khẩu cho ${username}`); } };
-        window.saveProduct = function() {
+        window.saveUser = function(username) { if (adminOnly()) return; const pwd = document.getElementById(`pwd-${username}`).value; const role = document.getElementById(`role-${username}`).value; const user = usersDB.find(u => u.username === username); if (user) { user.password = pwd; user.role = role; localStorage.setItem('myUsers', JSON.stringify(usersDB)); showToast("Đã cập nhật User"); logAction('PHÂN QUYỀN', `Cập nhật quyền/mật khẩu cho ${username}`); } };
+        window.saveProduct = function() { if (adminOnly()) return;
             const c = document.getElementById('newProdCode').value.trim().toUpperCase(); const n = document.getElementById('newProdName').value.trim(); const p = document.getElementById('newProdPrice').value;
             if(!c || !n || !p) return showToast("Nhập đủ Mã SP, Tên và Giá"); if(productsDB.some(prod => prod.code === c)) return showToast("Mã SP này đã tồn tại!");
             { const cv = parseFloat(document.getElementById('newProdCost').value); const np = { id: Date.now(), code: c, name: n, price: Math.round(parseFloat(p)), _updatedAt: Date.now() }; if (cv > 0) np.cost = Math.round(cv); productsDB.push(np); } saveData(); document.getElementById('newProdCost').value = ''; document.getElementById('newProdCode').value = ''; document.getElementById('newProdName').value = ''; document.getElementById('newProdPrice').value = ''; renderProductsList(); showToast("Đã thêm SP"); logAction('SẢN PHẨM', `Thêm sản phẩm mới [${c}] ${n}`);
         };
         // Lưu giá vốn của sản phẩm (để trống = chưa nhập). Đánh dấu _updatedAt để đồng bộ giữa các máy lấy bản mới nhất.
-        window.setProductCost = function(id, val) {
+        window.setProductCost = function(id, val) { if (adminOnly()) return;
             const p = productsDB.find(x => String(x.id) === String(id)); if (!p) return;
             const v = parseFloat(val); if (v > 0) p.cost = Math.round(v); else delete p.cost;
             p._updatedAt = Date.now(); saveData(); showToast(v > 0 ? 'Đã lưu giá vốn' : 'Đã xóa giá vốn'); logAction('SẢN PHẨM', `Giá vốn [${p.code || p.name}]: ${v > 0 ? Math.round(v) : 'trống'}`);
@@ -3586,8 +3613,8 @@
             productsDB.forEach(p => { html += `<div class="flex justify-between items-center p-3 border-b border-gray-100 bg-white rounded-xl mb-1 shadow-sm"><div><p class="font-bold text-sm">${p.code ? `<span class="text-[10px] text-blue-600 bg-blue-50 px-1.5 py-0.5 rounded mr-1">${p.code}</span>` : ''}${p.name || 'Sản phẩm'}</p><p class="text-xs text-gray-500 mt-1">${formatCurrency(p.price)}</p><label class="text-[10px] text-gray-400 font-semibold flex items-center gap-1 mt-1">Giá vốn <input type="number" inputmode="numeric" value="${Number(p.cost) > 0 ? Number(p.cost) : ''}" placeholder="chưa nhập" onchange="setProductCost('${p.id}', this.value)" class="w-28 text-xs border border-gray-200 rounded-lg px-2 py-1 outline-none focus:border-black"></label></div><button onclick="productsDB = productsDB.filter(x=>x.id!==${p.id}); saveData(); renderProductsList(); logAction('SẢN PHẨM', 'Xóa sản phẩm [${p.code}]');" class="text-red-400 font-bold p-2">&times;</button></div>`; });
             l.innerHTML = html;
         };
-        window.saveSettings = function() { appSettings.gasUrl = document.getElementById('gasUrl').value.trim(); saveData(); showToast("Đã lưu cấu hình"); logAction('CÀI ĐẶT', 'Cập nhật Web App URL'); window.pullDataFromGoogle(true); };
-        window.clearAllData = function() { if(confirm("Khôi phục sẽ xóa dữ liệu và đưa app về cấu hình lúc đầu. Bạn có chắc không?")) { localStorage.clear(); location.reload(); } };
+        window.saveSettings = function() { if (adminOnly()) return; appSettings.gasUrl = document.getElementById('gasUrl').value.trim(); saveData(); showToast("Đã lưu cấu hình"); logAction('CÀI ĐẶT', 'Cập nhật Web App URL'); window.pullDataFromGoogle(true); };
+        window.clearAllData = function() { if (adminOnly()) return; if(confirm("Khôi phục sẽ xóa dữ liệu và đưa app về cấu hình lúc đầu. Bạn có chắc không?")) { window._noFlush = true; localStorage.clear(); location.reload(); } };
 
         // Link tải dữ liệu luôn kèm tham số thời gian để không bao giờ nhận bản lưu đệm cũ của trình duyệt
         window.gasGetUrl = function() { const u = appSettings.gasUrl; return u + (u.indexOf('?') > -1 ? '&' : '?') + '_t=' + Date.now(); };
@@ -3727,27 +3754,27 @@
                 if(data.status === 'success') {
                     // GỘP dữ liệu thay vì ghi đè thẳng, để không làm mất đơn/khách hàng/sản phẩm vừa tạo trên máy
                     // nhưng chưa kịp đồng bộ lên Sheet tại đúng thời điểm bấm "Tải dữ liệu".
-                    if (data.products) { productsDB = mergeDataLists(productsDB, data.products); localStorage.setItem('myProds', JSON.stringify(productsDB)); renderProductsList(); }
-                    if (Array.isArray(data.promotions)) { promosDB = mergeDataLists(promosDB, data.promotions); localStorage.setItem('myPromos', JSON.stringify(promosDB)); renderPromos(); calcTotal(); }
+                    if (data.products) { productsDB = mergeDataLists(productsDB, data.products); if (lsSet('myProds', productsDB)) renderProductsList(); }
+                    if (Array.isArray(data.promotions)) { promosDB = mergeDataLists(promosDB, data.promotions); if (lsSet('myPromos', promosDB)) { renderPromos(); calcTotal(); } }
                     if (Array.isArray(data.capacity)) { capMergeFromCloud(data.capacity); capRefreshIfVisible(); }
                     if (data.shippers) { 
-                        shippersDB = mergeDataLists(shippersDB, data.shippers); localStorage.setItem('myShippers', JSON.stringify(shippersDB)); 
-                        populateShipperDropdowns();
-                        if (!document.getElementById('tab-shipping').classList.contains('hidden-section')) { renderShipperManagementList(); renderShippingStats(); } 
+                        shippersDB = mergeDataLists(shippersDB, data.shippers); const shChanged = lsSet('myShippers', shippersDB); 
+                        if (shChanged) populateShipperDropdowns();
+                        if (shChanged && !document.getElementById('tab-shipping').classList.contains('hidden-section')) { renderShipperManagementList(); renderShippingStats(); } 
                     }
                     if (data.customers) { 
                         customersDB = deduplicateCustomers([...customersDB, ...data.customers]); 
-                        localStorage.setItem('myCustomers', JSON.stringify(customersDB)); 
-                        if (!document.getElementById('tab-crm').classList.contains('hidden-section')) { renderCrmList(); } 
+                        const cuChanged = lsSet('myCustomers', customersDB); 
+                        if (cuChanged && !document.getElementById('tab-crm').classList.contains('hidden-section')) { renderCrmList(); } 
                     }
                     if (data.orders) { 
                         const cloudOrders = data.orders.map(o => ({...o, customerPhone: window.normalizePhone(o.customerPhone)}));
                         ordersDB = mergeDataLists(ordersDB, cloudOrders); 
-                        localStorage.setItem('myOrders', JSON.stringify(ordersDB)); 
-                        if (!document.getElementById('tab-stats').classList.contains('hidden-section')) { renderStats(); } 
+                        const orChanged = lsSet('myOrders', ordersDB); 
+                        if (orChanged && !document.getElementById('tab-stats').classList.contains('hidden-section')) { renderStats(); } 
                     }
                     adoptCloudSalesConfig(data.settings);
-                    if (data.settings && data.settings.invoiceConfig) { appSettings.invoiceConfig = data.settings.invoiceConfig; if(data.settings.qrCode) appSettings.qrCode = data.settings.qrCode; localStorage.setItem('mySettings', JSON.stringify(appSettings)); }
+                    if (data.settings && data.settings.invoiceConfig) { appSettings.invoiceConfig = data.settings.invoiceConfig; if(data.settings.qrCode) appSettings.qrCode = data.settings.qrCode; lsSet('mySettings', appSettings); }
                     
                     isCloudSyncReady = true; status.innerText = "Đồng bộ hoàn tất"; status.className = "text-green-500 text-[11px] font-semibold mt-1 cursor-pointer hover:text-green-600 transition-colors";
                     if(detailStatus) detailStatus.innerText = `Tải về gần nhất: ${new Date().toLocaleTimeString()}`; if(manual) showToast("Đã cập nhật dữ liệu mới nhất!");
