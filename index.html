@@ -845,6 +845,24 @@
                 <div id="usersList" class="space-y-3"></div>
             </div>
 
+            <div class="apple-card p-6" id="printerCard">
+                <h2 class="text-xs font-bold uppercase text-gray-400 mb-1">Máy in nhiệt (in trực tiếp)</h2>
+                <p class="text-[11px] text-gray-400 mb-4">Bill gửi qua Google Sheet tới "cầu nối in" (print_bridge.py) chạy trong tiệm, rồi in ra máy in LAN. Dùng được trên cả iPhone và Android.</p>
+                <div class="space-y-4">
+                    <label class="flex items-center gap-2 text-sm font-semibold"><input type="checkbox" id="prEnabled" onchange="savePrinterCfg()"> Bật nút "In nhiệt"</label>
+                    <label class="flex items-center gap-2 text-sm"><input type="checkbox" id="prAuto" onchange="savePrinterCfg()"> Tự in bill ngay sau khi lưu đơn mới</label>
+                    <div><label class="text-xs font-semibold text-gray-500 mb-2 block">Khổ giấy</label>
+                        <select id="prWidth" class="input-field py-2 text-sm bg-white" onchange="savePrinterCfg()"><option value="576">80mm (576 chấm)</option><option value="384">58mm (384 chấm)</option></select></div>
+                    <div><label class="text-xs font-semibold text-gray-500 mb-2 block">Mã in (phải giống mã trong Code.gs và print_bridge.py)</label>
+                        <input type="text" id="prToken" class="input-field" placeholder="tab-xxxxxxxxxxxxxx" autocapitalize="off" autocorrect="off" spellcheck="false" onchange="savePrinterCfg()"></div>
+                    <div class="grid grid-cols-2 gap-2">
+                        <button type="button" onclick="printTestThermal()" class="btn-secondary text-sm">In thử</button>
+                        <button type="button" onclick="checkPrintBridge()" class="btn-secondary text-sm">Kiểm tra cầu nối</button>
+                    </div>
+                    <p id="prStatus" class="text-[11px] text-gray-500"></p>
+                </div>
+            </div>
+
             <div class="apple-card p-6">
                 <h2 class="text-xs font-bold uppercase text-gray-400 mb-4">Đồng bộ Google Sheets</h2>
                 <div class="space-y-4 mb-4">
@@ -984,6 +1002,7 @@
                 <img id="exportedImage" src="" alt="Hóa đơn" class="max-w-full h-auto rounded-xl shadow-sm">
             </div>
             <button id="btnCopyImage" onclick="copyExportedImage()" class="w-full bg-blue-50 text-blue-600 py-3.5 rounded-2xl text-sm font-bold active:scale-[0.98] transition-transform"><i class="fa-regular fa-copy mr-1"></i> Copy ảnh</button>
+            <button id="btnPrintThermal" onclick="printOrderThermal(window._lastExportOrderId)" class="hidden-section w-full bg-green-50 text-green-700 py-3.5 rounded-2xl text-sm font-bold active:scale-[0.98] transition-transform">🖨 In nhiệt bill này</button>
             <button onclick="closeModal('imageModal')" class="btn-primary w-full bg-black text-white py-4 rounded-2xl text-sm font-medium">Đóng cửa sổ</button>
         </div>
     </div>
@@ -2116,7 +2135,7 @@
                 document.getElementById('btnSubmitOrder').innerText = 'Hoàn tất đơn hàng';
                 selectedDate = new Date(); document.getElementById('orderDate').value = formatFullDate(selectedDate); // Thoát chế độ sửa: đưa ngày về hôm nay cho đơn mới
             }
-            else { ordersDB.unshift(order); logAction('TẠO ĐƠN', `Lên đơn hàng mới [${currentId}] trị giá ${formatCurrency(order.total)}`); }
+            else { ordersDB.unshift(order); window._pendingPrintId = currentId; logAction('TẠO ĐƠN', `Lên đơn hàng mới [${currentId}] trị giá ${formatCurrency(order.total)}`); }
             
             saveData(); flushSave(); showToast("Đã lưu đơn hàng"); // đơn mới ghi xuống máy ngay, không chờ
             
@@ -2124,6 +2143,7 @@
             orderPromoIds = []; document.getElementById('discountType').value = 'amount'; document.getElementById('discountValue').value = '';
             document.querySelectorAll('input[type="radio"], input[type="checkbox"]').forEach(i => i.checked = false); document.getElementById('productList').innerHTML = ''; addProductRow();
             toggleShipping(); toggleOtherNote(); calcTotal(); if (!document.getElementById('tab-crm').classList.contains('hidden-section')) renderCrmList();
+            if (window._pendingPrintId) { const pid = window._pendingPrintId; window._pendingPrintId = null; if (printerCfg().enabled && printerCfg().autoPrint) setTimeout(() => printOrderThermal(pid), 400); }
         };
 
         window.renderCrmList = function() {
@@ -2379,6 +2399,7 @@
                                 <div class="flex gap-2 mt-4 border-t pt-3">
                                     <button type="button" onclick="editOrder('${o.id}')" class="perm-edit btn-secondary text-xs px-3 py-1 flex-1">Sửa</button>
                                     <button type="button" onclick="exportImage('${o.id}')" class="btn-primary text-xs px-3 py-1 flex-1">Xuất ảnh</button>
+                                    ${printerCfg().enabled ? `<button type="button" onclick="printOrderThermal('${o.id}')" class="btn-secondary text-xs px-3 py-1 flex-1">In nhiệt</button>` : ''}
                                 </div>
                             </div>
                         </div>
@@ -2533,6 +2554,77 @@
             if (!currentUser || currentUser.role !== 'admin') return;
             const c = getSalesConfig(); c.closedDates = c.closedDates.filter(x => x !== v); saveSalesConfig(c); logAction('CÀI ĐẶT', `Bỏ ngày nghỉ ${v}`);
         };
+        // ===== IN NHIỆT QUA HÀNG CHỜ GOOGLE SHEET =====
+        window.printerCfg = function() { const c = appSettings.printer || {}; return { enabled: c.enabled === true, autoPrint: c.autoPrint === true, width: Number(c.width) === 384 ? 384 : 576, token: String(c.token || ''), _updatedAt: Number(c._updatedAt) || 0 }; };
+        window.updatePrintButtons = function() { const b = document.getElementById('btnPrintThermal'); if (b) b.classList.toggle('hidden-section', !printerCfg().enabled); };
+        window.renderPrinterSettings = function() {
+            const c = printerCfg(), g = id => document.getElementById(id); if (!g('prEnabled')) return;
+            g('prEnabled').checked = c.enabled; g('prAuto').checked = c.autoPrint; g('prWidth').value = String(c.width); g('prToken').value = c.token;
+        };
+        window.savePrinterCfg = function() {
+            if (adminOnly()) { renderPrinterSettings(); return; }
+            const g = id => document.getElementById(id);
+            appSettings.printer = { enabled: g('prEnabled').checked, autoPrint: g('prAuto').checked, width: Number(g('prWidth').value) === 384 ? 384 : 576, token: g('prToken').value.trim(), _updatedAt: Date.now() };
+            saveData(); updatePrintButtons(); logAction('CÀI ĐẶT', 'Cập nhật cài đặt máy in nhiệt');
+        };
+        window.printOrderThermal = function(id) {
+            const c = printerCfg();
+            if (!appSettings.gasUrl) return showToast('Chưa cấu hình URL đồng bộ Google Sheet.');
+            if (!c.enabled || !c.token) return showToast('Chưa bật máy in nhiệt / chưa nhập mã in trong Cài đặt.');
+            if (!id || !ordersDB.find(x => x.id === id)) return showToast('Không tìm thấy đơn để in.');
+            exportImage(id, true, 'print');
+        };
+        // Đổi ảnh bill -> ảnh đen trắng 1 bit (đúng số chấm của giấy), nén, gửi vào hàng chờ in
+        window.sendPrintCanvas = async function(canvas, label) {
+            const c = printerCfg(), W = c.width, H = Math.max(1, Math.round(canvas.height * W / canvas.width));
+            if (!appSettings.gasUrl || !c.token) throw new Error('Thiếu URL đồng bộ hoặc mã in');
+            const cv = document.createElement('canvas'); cv.width = W; cv.height = H; const cx = cv.getContext('2d');
+            cx.fillStyle = '#fff'; cx.fillRect(0, 0, W, H); cx.drawImage(canvas, 0, 0, W, H);
+            const px = cx.getImageData(0, 0, W, H).data, bpr = W / 8, raw = new Uint8Array(bpr * H);
+            for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const i = (y * W + x) * 4; if (0.299 * px[i] + 0.587 * px[i + 1] + 0.114 * px[i + 2] < 185) raw[y * bpr + (x >> 3)] |= (0x80 >> (x & 7)); }
+            cv.width = cv.height = 1; // giải phóng bộ nhớ ảnh
+            let bytes = raw, z = 0;
+            if (typeof CompressionStream !== 'undefined') { try { bytes = new Uint8Array(await new Response(new Blob([raw]).stream().pipeThrough(new CompressionStream('deflate'))).arrayBuffer()); z = 1; } catch (e) { bytes = raw; z = 0; } }
+            let bin = ''; for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+            const b64 = btoa(bin);
+            if (b64.length > 180000) throw new Error('Bill quá dài để in');
+            const res = await fetchTimeout(appSettings.gasUrl, { method: 'POST', body: JSON.stringify({ action: 'printEnqueue', token: c.token, width: W, height: H, z: z, label: label, data: b64 }) }, 60000);
+            if (!res.ok) throw new Error('HTTP ' + res.status);
+            const r = await res.json(); if (r.status !== 'success') throw new Error(r.message || 'Lỗi không xác định');
+            showToast('Đã gửi lệnh in, máy in sẽ in trong vài giây...'); watchPrintJob(r.id);
+        };
+        window.printGas = function(params) { const u = appSettings.gasUrl, q = Object.keys(params).map(k => k + '=' + encodeURIComponent(params[k])).join('&'); return fetchTimeout(u + (u.indexOf('?') > -1 ? '&' : '?') + q + '&_t=' + Date.now(), { method: 'GET', cache: 'no-store' }, 30000).then(r => r.json()); };
+        window.watchPrintJob = function(id) {
+            let n = 0; const tick = () => {
+                n++; printGas({ action: 'printStatus', id: id, token: printerCfg().token }).then(r => {
+                    if (r.state === 'done') return showToast('✓ Đã in xong');
+                    if (r.state === 'error') return showToast('⚠ Máy in báo lỗi khi in. Kiểm tra giấy/nắp máy in rồi thử lại.');
+                    if (n < 9) setTimeout(tick, 3000); else showToast('⚠ Chưa in được: kiểm tra thiết bị "cầu nối" và máy in có đang bật không (Cài đặt > Kiểm tra cầu nối).');
+                }).catch(() => { if (n < 9) setTimeout(tick, 3000); });
+            }; setTimeout(tick, 2500);
+        };
+        window.checkPrintBridge = function() {
+            const st = document.getElementById('prStatus'), c = printerCfg();
+            if (!appSettings.gasUrl) { st.innerText = 'Chưa cấu hình URL đồng bộ.'; return; }
+            if (!c.token) { st.innerText = 'Chưa nhập mã in.'; return; }
+            st.innerText = 'Đang kiểm tra...';
+            printGas({ action: 'printInfo', token: c.token }).then(r => {
+                if (r.status !== 'success') { st.innerText = '⚠ ' + (r.message || 'Lỗi') + (r.message === 'Sai mã in' ? ' (mã trong app khác mã trong Code.gs)' : ''); return; }
+                if (!r.lastSeen) { st.innerText = '⚠ Chưa thấy cầu nối nào kết nối. Hãy chạy print_bridge.py trong tiệm.'; return; }
+                const sec = Math.round((r.now - r.lastSeen) / 1000);
+                st.innerText = sec <= 30 ? '✓ Cầu nối đang chạy (báo cáo ' + sec + ' giây trước).' : '⚠ Cầu nối báo cáo lần cuối cách đây ' + (sec < 3600 ? Math.round(sec / 60) + ' phút' : Math.round(sec / 3600) + ' giờ') + ' — có thể đã tắt.';
+            }).catch(e => { st.innerText = '⚠ Không kết nối được: ' + e.message; });
+        };
+        window.printTestThermal = function() {
+            const c = printerCfg(); if (!c.enabled) return showToast('Hãy bật "Nút In nhiệt" và nhập mã in trước.');
+            const W = c.width, cv = document.createElement('canvas'); cv.width = W; cv.height = 330; const cx = cv.getContext('2d');
+            cx.fillStyle = '#fff'; cx.fillRect(0, 0, W, 330); cx.fillStyle = '#000'; cx.textAlign = 'center';
+            cx.font = 'bold 30px sans-serif'; cx.fillText('IN THỬ', W / 2, 50);
+            cx.font = '22px sans-serif'; cx.fillText('Take a Bread', W / 2, 90); cx.fillText('Bánh mì chua, Sữa tươi, Ngọt', W / 2, 125); cx.fillText('ăn ơ ư ê ô â đ Đ — tiếng Việt', W / 2, 160);
+            cx.fillText(new Date().toLocaleString('vi-VN'), W / 2, 200); cx.lineWidth = 3; cx.strokeRect(6, 6, W - 12, 318);
+            cx.font = '16px sans-serif'; cx.fillText('Khổ giấy ' + (W === 384 ? '58mm' : '80mm') + ' / ' + W + ' chấm', W / 2, 250);
+            sendPrintCanvas(cv, 'IN THU').catch(err => showToast('Không in được: ' + (err && err.message || err)));
+        };
         window.renderSalesDaysSettings = function() {
             const row = document.getElementById('salesDaysRow'), lst = document.getElementById('salesClosedList'); if (!row || !lst) return;
             const bb = document.getElementById('salesBackdateBtn'), cfgB = getSalesConfig();
@@ -2577,7 +2669,7 @@
             if(tabId === 'stats') { document.getElementById('selectAllBtn').checked = false; renderStats(); }
             if(tabId === 'crm') { renderCrmList(); }
             if(tabId === 'promos') { renderPromos(); }
-            if(tabId === 'settings') { renderSalesDaysSettings(); renderUsers(); }
+            if(tabId === 'settings') { renderSalesDaysSettings(); renderUsers(); renderPrinterSettings(); }
             if(tabId === 'capacity') { renderCapacity(); }
             if(tabId === 'revenue') { renderRevenueCharts(); }
             if(tabId === 'shipping') { renderShipperManagementList(); populateShipperDropdowns(); renderShippingStats(); }
@@ -3205,10 +3297,12 @@
             printArea.innerHTML = htmlContent; setTimeout(() => { window.print(); printArea.innerHTML = ''; }, 500);
         };
 
-        window.exportImage = function(id, preview) {
+        window.exportImage = function(id, preview, mode) {
             const o = ordersDB.find(x => x.id === id); if(!o) return; const w = document.getElementById('exportWrapper'); const cfg = appSettings.invoiceConfig || {};
-            const bgStyle = cfg.bgImage ? `background-image: url('${cfg.bgImage}'); background-size: cover; background-position: center;` : 'background: #FFFFFF;';
-            const overlayStyle = cfg.bgImage ? `background: rgba(255,255,255,0.94); padding: 30px; box-sizing: border-box; width: 100%; height: 100%;` : `padding: 30px; box-sizing: border-box; width: 100%; height: 100%;`;
+            const printMode = mode === 'print', BW = (printMode && printerCfg().width < 500) ? 300 : 380; // in nhiệt: bỏ ảnh nền, giấy 58mm thu hẹp bill để chữ to hơn
+            window._lastExportOrderId = id;
+            const bgStyle = (cfg.bgImage && !printMode) ? `background-image: url('${cfg.bgImage}'); background-size: cover; background-position: center;` : 'background: #FFFFFF;';
+            const overlayStyle = (cfg.bgImage && !printMode) ? `background: rgba(255,255,255,0.94); padding: 30px; box-sizing: border-box; width: 100%; height: 100%;` : `padding: 30px; box-sizing: border-box; width: 100%; height: 100%;`;
             const notePos = cfg.notePosition || 'middle';
             let noteHTML = (cfg.showNote !== false && o.notes && o.notes.length > 0) ? `<div style="margin-top: 15px; margin-bottom: 15px; background: #F2F2F7; padding: 10px 12px; border-radius: 12px; font-size: 12px; color: #555;"><strong style="display: block; margin-bottom: 4px; color: #1D1D1F;">Ghi chú:</strong>${o.notes.join(', ')}</div>` : '';
 
@@ -3222,7 +3316,7 @@
             }
 
             w.innerHTML = `
-                <div style="${bgStyle} width: 380px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color: #1D1D1F; position: relative;">
+                <div style="${bgStyle} width: ${BW}px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color: #1D1D1F; position: relative;">
                   <div style="${overlayStyle}">
                     ${cfg.logo ? `<div style="text-align: ${cfg.logoPosition || 'center'}; margin-bottom: 15px;"><img src="${cfg.logo}" style="height: auto; width: auto; max-height: 70px; max-width: 180px; display: inline-block;"></div>` : ''}
                     <div style="text-align: center; margin-bottom: 25px;"><h2 style="font-size: 20px; font-weight: 600; margin: 0 0 5px 0; letter-spacing: -0.5px;">${cfg.shopName || 'HÓA ĐƠN MUA HÀNG'}</h2><span style="font-size: 11px; font-family: monospace; background: #E5E5E7; padding: 3px 8px; border-radius: 6px; color: #555;">MÃ ĐH: ${o.id}</span></div>
@@ -3251,7 +3345,7 @@
                 </div>
             `;
             
-            showToast("Đang tạo ảnh..."); setTimeout(() => { ensureHtml2canvas().then(() => html2canvas(w, { scale: 2, useCORS: true, backgroundColor: '#FFFFFF' })).then(canvas => { const imgData = canvas.toDataURL('image/png'); w.innerHTML = ''; openImageModal(imgData); if (!preview) logAction('XUẤT HÓA ĐƠN', `Xuất ảnh hóa đơn đơn hàng [${o.id}]`); }).catch(err => { showToast("Lỗi xuất ảnh!"); console.error(err); }); }, 500);
+            showToast(printMode ? "Đang chuẩn bị in..." : "Đang tạo ảnh..."); setTimeout(() => { ensureHtml2canvas().then(() => html2canvas(w, { scale: printMode ? printerCfg().width / BW : 2, useCORS: true, backgroundColor: '#FFFFFF' })).then(canvas => { if (printMode) { w.innerHTML = ''; return sendPrintCanvas(canvas, o.id); } const imgData = canvas.toDataURL('image/png'); w.innerHTML = ''; openImageModal(imgData); updatePrintButtons(); if (!preview) logAction('XUẤT HÓA ĐƠN', `Xuất ảnh hóa đơn đơn hàng [${o.id}]`); }).catch(err => { w.innerHTML = ''; showToast(printMode ? ("Không in được: " + (err && err.message || err)) : "Lỗi xuất ảnh!"); console.error(err); }); }, 500);
         };
 
         window.handleQRUpload = function(event) { if (adminOnly()) return;
@@ -3669,6 +3763,7 @@
 
         // Nhận cài đặt "Ngày mở bán" từ Sheet nếu bản trên Sheet mới hơn bản trên máy này
         function adoptCloudSalesConfig(s) {
+            try { const pc = s && s.printer; if (pc && Number(pc._updatedAt) > printerCfg()._updatedAt) { appSettings.printer = pc; localStorage.setItem('mySettings', JSON.stringify(appSettings)); renderPrinterSettings(); updatePrintButtons(); } } catch (e) { console.warn('printer', e); }
             try {
                 const cc = s && s.salesConfig; if (!cc || !(Number(cc._updatedAt) > getSalesConfig()._updatedAt)) return;
                 appSettings.salesConfig = cc; localStorage.setItem('mySettings', JSON.stringify(appSettings)); renderSalesDaysSettings(); refreshClosedNotice();
