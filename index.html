@@ -55,7 +55,7 @@
         .radio-item { display: flex; align-items: center; gap: 10px; padding: 12px; border-radius: 12px; cursor: pointer; }
         .radio-item:hover { background: #F2F2F7; }
 
-        #bulkActionBar { position: fixed; bottom: calc(30px + env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%) translateY(200px); background: #1D1D1F; color: white; padding: 12px 24px; border-radius: 20px; display: flex; align-items: center; gap: 20px; z-index: 100; transition: transform 0.4s; }
+        #bulkActionBar { max-width: calc(100vw - 16px); flex-wrap: wrap; justify-content: center; position: fixed; bottom: calc(30px + env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%) translateY(200px); background: #1D1D1F; color: white; padding: 12px 24px; border-radius: 20px; display: flex; align-items: center; gap: 20px; z-index: 100; transition: transform 0.4s; }
         #bulkActionBar.active { transform: translateX(-50%) translateY(0); }
 
         #exportWrapper { position: fixed; top: 0; left: -9999px; width: 400px; background: white; z-index: -9999; }
@@ -96,12 +96,11 @@
             /* Các tab dạng thẻ xếp chồng -> chia 2 cột */
             #tab-order, #tab-settings, #tab-revenue, #tab-shipping, #tab-products { column-count: 2; column-gap: 20px; }
             #tab-order > *, #tab-settings > *, #tab-revenue > *, #tab-shipping > *, #tab-products > * { break-inside: avoid; -webkit-column-break-inside: avoid; margin-top: 0 !important; margin-bottom: 20px !important; }
-            /* Thống kê: bộ lọc + tổng hợp bên trái, danh sách đơn bên phải */
+            /* Thống kê: cột trái (tổng hợp + bộ lọc) đứng yên ở trên, cột phải là danh sách đơn cuộn theo trang */
             #tab-stats { display: grid; grid-template-columns: minmax(300px, 2fr) 3fr; gap: 20px; align-items: start; }
             #tab-stats > * { margin: 0 !important; }
-            #tab-stats > :nth-child(1) { grid-column: 1; grid-row: 1; }
-            #tab-stats > :nth-child(2) { grid-column: 1; grid-row: 2; }
-            #tab-stats > #statsOrdersList { grid-column: 2; grid-row: 1 / span 2; }
+            #statsSide { grid-column: 1; grid-row: 1; min-width: 0; position: sticky; top: 8px; max-height: calc(100vh - 16px); max-height: calc(100dvh - 16px); overflow-y: auto; -webkit-overflow-scrolling: touch; scrollbar-width: thin; padding-bottom: 96px; /* chừa chỗ cho thanh đen khi chọn đơn */ }
+            #tab-stats > #statsOrdersList { grid-column: 2; grid-row: 1; min-width: 0; }
         }
         /* Điện thoại xoay ngang (màn thấp): gọn lại cho vừa chiều cao */
         @media (orientation: landscape) and (max-height: 520px) {
@@ -392,6 +391,7 @@
 
         <!-- ================= TAB: THỐNG KÊ ================= -->
         <div id="tab-stats" class="hidden-section space-y-6 fade-in">
+            <div id="statsSide" class="space-y-6">
             <!-- TỔNG HỢP BÁNH THEO NGÀY (Nằm trên bộ lọc) -->
             <div class="apple-card p-4 space-y-3">
                 <div class="flex justify-between items-center border-b border-gray-100 pb-2">
@@ -539,6 +539,7 @@
                     </label>
                 </div>
             </div>
+            </div><!-- /statsSide -->
 
             <div id="statsOrdersList" class="space-y-4"></div>
         </div>
@@ -891,6 +892,7 @@
         <span id="bulkCount" class="font-bold text-sm">0 đơn</span>
         <button onclick="bulkMarkPaid()" class="perm-edit text-green-400 text-sm font-semibold ml-2">Thanh toán</button>
         <button onclick="bulkPrint()" class="text-blue-400 text-sm font-semibold ml-4">In đơn</button>
+        <button id="btnBulkThermal" onclick="printSelectedThermal()" class="hidden-section text-sm font-semibold ml-4" style="color:#fbbf24">In nhiệt</button>
         <button id="btn-bulk-delete" onclick="bulkDelete()" class="text-red-400 text-sm font-semibold ml-4">Xóa</button>
     </div>
 
@@ -2556,7 +2558,7 @@
         };
         // ===== IN NHIỆT QUA HÀNG CHỜ GOOGLE SHEET =====
         window.printerCfg = function() { const c = appSettings.printer || {}; return { enabled: c.enabled === true, autoPrint: c.autoPrint === true, width: Number(c.width) === 384 ? 384 : 576, token: String(c.token || ''), _updatedAt: Number(c._updatedAt) || 0 }; };
-        window.updatePrintButtons = function() { const b = document.getElementById('btnPrintThermal'); if (b) b.classList.toggle('hidden-section', !printerCfg().enabled); };
+        window.updatePrintButtons = function() { const on = printerCfg().enabled; ['btnPrintThermal', 'btnBulkThermal'].forEach(i => { const b = document.getElementById(i); if (b) b.classList.toggle('hidden-section', !on); }); };
         window.renderPrinterSettings = function() {
             const c = printerCfg(), g = id => document.getElementById(id); if (!g('prEnabled')) return;
             g('prEnabled').checked = c.enabled; g('prAuto').checked = c.autoPrint; g('prWidth').value = String(c.width); g('prToken').value = c.token;
@@ -2574,8 +2576,28 @@
             if (!id || !ordersDB.find(x => x.id === id)) return showToast('Không tìm thấy đơn để in.');
             exportImage(id, true, 'print');
         };
+        // In nhiệt nhiều đơn đã chọn: gửi lần lượt từng đơn, máy in sẽ in lần lượt và cắt giấy từng bill
+        window._bulkPrinting = false;
+        window.printSelectedThermal = async function() {
+            const c = printerCfg();
+            if (!appSettings.gasUrl) return showToast('Chưa cấu hình URL đồng bộ Google Sheet.');
+            if (!c.enabled || !c.token) return showToast('Chưa bật máy in nhiệt / chưa nhập mã in trong Cài đặt.');
+            if (window._bulkPrinting) return showToast('Đang gửi lệnh in, vui lòng đợi...');
+            const ids = Array.from(selectedOrders).filter(id => ordersDB.find(x => x.id === id));
+            if (!ids.length) return showToast('Chưa chọn đơn nào để in.');
+            if (ids.length > 30) return showToast('Mỗi lần chỉ in tối đa 30 đơn. Hãy chọn ít đơn hơn.');
+            if (ids.length > 3 && !confirm('In nhiệt ' + ids.length + ' bill liên tiếp?')) return;
+            window._bulkPrinting = true; let ok = 0, fail = 0, lastId = null;
+            for (let i = 0; i < ids.length; i++) {
+                showToast('Đang gửi bill ' + (i + 1) + '/' + ids.length + '...');
+                await new Promise(res => exportImage(ids[i], true, 'print', { quiet: true, ok: jid => { ok++; lastId = jid; res(); }, fail: () => { fail++; res(); } }));
+            }
+            window._bulkPrinting = false;
+            showToast(fail ? ('Đã gửi ' + ok + ' bill, lỗi ' + fail + ' bill. Hãy thử in lại các bill lỗi.') : ('Đã gửi ' + ok + ' bill, máy in sẽ in lần lượt...'));
+            if (lastId) watchPrintJob(lastId);
+        };
         // Đổi ảnh bill -> ảnh đen trắng 1 bit (đúng số chấm của giấy), nén, gửi vào hàng chờ in
-        window.sendPrintCanvas = async function(canvas, label) {
+        window.sendPrintCanvas = async function(canvas, label, quiet) {
             const c = printerCfg(), W = c.width, H = Math.max(1, Math.round(canvas.height * W / canvas.width));
             if (!appSettings.gasUrl || !c.token) throw new Error('Thiếu URL đồng bộ hoặc mã in');
             const cv = document.createElement('canvas'); cv.width = W; cv.height = H; const cx = cv.getContext('2d');
@@ -2591,7 +2613,8 @@
             const res = await fetchTimeout(appSettings.gasUrl, { method: 'POST', body: JSON.stringify({ action: 'printEnqueue', token: c.token, width: W, height: H, z: z, label: label, data: b64 }) }, 60000);
             if (!res.ok) throw new Error('HTTP ' + res.status);
             const r = await res.json(); if (r.status !== 'success') throw new Error(r.message || 'Lỗi không xác định');
-            showToast('Đã gửi lệnh in, máy in sẽ in trong vài giây...'); watchPrintJob(r.id);
+            if (!quiet) { showToast('Đã gửi lệnh in, máy in sẽ in trong vài giây...'); watchPrintJob(r.id); }
+            return r.id;
         };
         window.printGas = function(params) { const u = appSettings.gasUrl, q = Object.keys(params).map(k => k + '=' + encodeURIComponent(params[k])).join('&'); return fetchTimeout(u + (u.indexOf('?') > -1 ? '&' : '?') + q + '&_t=' + Date.now(), { method: 'GET', cache: 'no-store' }, 30000).then(r => r.json()); };
         window.watchPrintJob = function(id) {
@@ -3129,7 +3152,7 @@
 
         window.toggleSelect = function(id) { selectedOrders.has(id) ? selectedOrders.delete(id) : selectedOrders.add(id); const currentFiltered = window.getFilteredOrders(); const allSelected = currentFiltered.length > 0 && currentFiltered.every(o => selectedOrders.has(o.id)); document.getElementById('selectAllBtn').checked = allSelected; renderStats(); };
         window.toggleSelectAll = function(checkbox) { const isChecked = checkbox.checked; const filtered = window.getFilteredOrders(); if (isChecked) { filtered.forEach(o => selectedOrders.add(o.id)); } else { filtered.forEach(o => selectedOrders.delete(o.id)); } renderStats(); };
-        window.updateBulkBar = function() { const bar = document.getElementById('bulkActionBar'); document.getElementById('bulkCount').innerText = `${selectedOrders.size} đơn`; selectedOrders.size > 0 ? bar.classList.add('active') : bar.classList.remove('active'); };
+        window.updateBulkBar = function() { const bar = document.getElementById('bulkActionBar'); document.getElementById('bulkCount').innerText = `${selectedOrders.size} đơn`; selectedOrders.size > 0 ? bar.classList.add('active') : bar.classList.remove('active'); updatePrintButtons(); };
         
         // SOFT DELETE AN TOÀN
         window.bulkDelete = function() { if (adminOnly()) return; 
@@ -3297,7 +3320,7 @@
             printArea.innerHTML = htmlContent; setTimeout(() => { window.print(); printArea.innerHTML = ''; }, 500);
         };
 
-        window.exportImage = function(id, preview, mode) {
+        window.exportImage = function(id, preview, mode, hooks) {
             const o = ordersDB.find(x => x.id === id); if(!o) return; const w = document.getElementById('exportWrapper'); const cfg = appSettings.invoiceConfig || {};
             const printMode = mode === 'print', BW = (printMode && printerCfg().width < 500) ? 300 : 380; // in nhiệt: bỏ ảnh nền, giấy 58mm thu hẹp bill để chữ to hơn
             window._lastExportOrderId = id;
@@ -3345,7 +3368,7 @@
                 </div>
             `;
             
-            showToast(printMode ? "Đang chuẩn bị in..." : "Đang tạo ảnh..."); setTimeout(() => { ensureHtml2canvas().then(() => html2canvas(w, { scale: printMode ? printerCfg().width / BW : 2, useCORS: true, backgroundColor: '#FFFFFF' })).then(canvas => { if (printMode) { w.innerHTML = ''; return sendPrintCanvas(canvas, o.id); } const imgData = canvas.toDataURL('image/png'); w.innerHTML = ''; openImageModal(imgData); updatePrintButtons(); if (!preview) logAction('XUẤT HÓA ĐƠN', `Xuất ảnh hóa đơn đơn hàng [${o.id}]`); }).catch(err => { w.innerHTML = ''; showToast(printMode ? ("Không in được: " + (err && err.message || err)) : "Lỗi xuất ảnh!"); console.error(err); }); }, 500);
+            showToast(printMode ? "Đang chuẩn bị in..." : "Đang tạo ảnh..."); setTimeout(() => { ensureHtml2canvas().then(() => html2canvas(w, { scale: printMode ? printerCfg().width / BW : 2, useCORS: true, backgroundColor: '#FFFFFF' })).then(canvas => { if (printMode) { w.innerHTML = ''; return sendPrintCanvas(canvas, o.id, hooks && hooks.quiet).then(jid => { if (hooks && hooks.ok) hooks.ok(jid); }); } const imgData = canvas.toDataURL('image/png'); w.innerHTML = ''; openImageModal(imgData); updatePrintButtons(); if (!preview) logAction('XUẤT HÓA ĐƠN', `Xuất ảnh hóa đơn đơn hàng [${o.id}]`); }).catch(err => { w.innerHTML = ''; if (hooks && hooks.fail) hooks.fail(err); else showToast(printMode ? ("Không in được: " + (err && err.message || err)) : "Lỗi xuất ảnh!"); console.error(err); }); }, 500);
         };
 
         window.handleQRUpload = function(event) { if (adminOnly()) return;
